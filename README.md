@@ -5,6 +5,7 @@ A private-to-your-browser control session and read-only transparent OBS overlay.
 - Controller: `/control`
 - Copy the unique OBS link from the controller (do not use a bare `/overlay` URL).
 - Set the OBS browser source width to 1280 and height to 720. The overlay uses a native 720p layout and scales to fit other viewport sizes; the controller preview and camera transforms use 1280 × 720 coordinates.
+- The controller embeds the real read-only live overlay in its preview. The grid shows transparent areas; radar and other separate OBS captures are not visible in the web preview. The preview fetches live data independently, so popup timing can differ slightly from OBS.
 - Camera count 0–6, right/left/bottom positions, sizes, labels and layer toggles.
 - Each camera has a provider and playback mode: OBS manual capture, WeatherWise and WeatherFront storm chasers, YouTube cameras, or Roadze cameras.
 - YouTube plays public embeddable video URLs in camera boxes (muted; box must be at least 200 × 200). Direct public image snapshots and browser-playable MP4/WebM links are also supported. No native provider catalog or undocumented APIs; choose OBS capture for provider pages without embeddable media. Each camera's capture transform is shown in the controller.
