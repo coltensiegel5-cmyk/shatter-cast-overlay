@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHATTER Full Weather Overlay + WIS</title>
+<style>
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:transparent;
+  font-family:Arial,Helvetica,sans-serif;
+  color:#fff;
+}
+:root{
+  --theme:#079cff;
+  --glow:rgba(7,156,255,.42);
+  --wisAccent:#ff9b1a;
+}
+.overlay{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.topbar,.bottombar{
+  position:absolute;
+  left:0; right:0;
+  background:linear-gradient(135deg,
+    color-mix(in srgb,var(--theme) 84%,black 16%),
+    color-mix(in srgb,var(--theme) 62%,black 38%)
+  );
+  border-color:var(--theme);
+  box-shadow:0 0 24px var(--glow);
+  transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.topbar{
+  top:0;
+  height:82px;
+  border-bottom:3px solid var(--theme);
+  display:flex;
+  align-items:center;
+  padding:0 18px;
+  gap:16px;
+}
+.brand{
+  flex:0 0 230px;
+  font-size:28px;
+  font-weight:1000;
+  font-style:italic;
+  letter-spacing:.4px;
+  text-shadow:0 2px 4px rgba(0,0,0,.7);
+}
+.topAlert{
+  flex:1;
+  min-width:0;
+  padding:9px 18px;
+  border:2px solid rgba(255,255,255,.38);
+  border-radius:8px;
+  background:rgba(0,0,0,.28);
+  text-align:center;
+  line-height:1.2;
+}
+.topAlertMain{
+  font-size:17px;
+  font-weight:1000;
+}
+.topAlertMeta{
+  margin-top:4px;
+  font-size:10px;
+  font-weight:900;
+  opacity:.95;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.liveClock{
+  flex:0 0 245px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  font-weight:1000;
+  white-space:nowrap;
+}
+.liveBadge{
+  padding:6px 9px;
+  border-radius:5px;
+  background:#e51b24;
+  font-size:11px;
+  letter-spacing:.5px;
+}
+.clockText{
+  text-align:right;
+}
+.time{
+  font-size:17px;
+}
+.date{
+  margin-top:2px;
+  font-size:9px;
+  opacity:.9;
+}
+
+.bottombar{
+  bottom:0;
+  min-height:116px;
+  border-top:3px solid var(--theme);
+  display:grid;
+  grid-template-columns:1.25fr 1.05fr 1.2fr 1fr;
+  align-items:stretch;
+}
+.section{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 18px;
+  border-right:1px solid rgba(255,255,255,.18);
+  min-width:0;
+}
+.section:last-child{border-right:none}
+
+.counts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  width:100%;
+}
+.countCard{
+  background:rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:7px;
+  text-align:center;
+  padding:7px 5px;
+}
+.num{
+  font-size:26px;
+  font-weight:1000;
+  line-height:1;
+}
+.countLabel{
+  margin-top:4px;
+  font-size:9px;
+  font-weight:1000;
+  line-height:1.05;
+}
+
+.riskWrap{
+  width:100%;
+}
+.riskTitle{
+  font-size:12px;
+  font-weight:1000;
+  font-style:italic;
+  margin-bottom:7px;
+}
+.levels{
+  display:flex;
+  gap:5px;
+}
+.level{
+  flex:1;
+  text-align:center;
+  padding:6px 4px;
+  border-radius:5px;
+  font-size:8px;
+  font-weight:1000;
+  background:rgba(255,255,255,.08);
+  opacity:.38;
+}
+.level.active{
+  opacity:1;
+  outline:2px solid currentColor;
+  box-shadow:0 0 12px currentColor;
+}
+.marg{color:#3dff5d}
+.slight{color:#ffe600}
+.enh{color:#ff9b1a}
+.mod{color:#ff3434}
+.high{color:#ff34f3}
+
+.aware{
+  width:100%;
+  text-align:center;
+}
+.awareTitle{
+  font-size:25px;
+  font-weight:1000;
+  font-style:italic;
+  letter-spacing:.4px;
+  text-shadow:0 2px 5px rgba(0,0,0,.75);
+}
+.awareSub{
+  margin-top:5px;
+  font-size:10px;
+  font-weight:900;
+  opacity:.92;
+  letter-spacing:.7px;
+}
+
+.wisWrap{
+  width:100%;
+  display:grid;
+  grid-template-columns:96px 1fr;
+  gap:12px;
+  align-items:center;
+}
+.wisScoreBox{
+  background:rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:9px;
+  text-align:center;
+  padding:8px 6px;
+}
+.wisNumber{
+  font-size:36px;
+  font-weight:1000;
+  line-height:.95;
+}
+.wisOutOf{
+  font-size:13px;
+  font-weight:1000;
+  opacity:.92;
+}
+.wisDetail{
+  min-width:0;
+}
+.wisTitle{
+  font-size:12px;
+  font-weight:1000;
+  font-style:italic;
+}
+.wisRating{
+  margin-top:5px;
+  color:var(--wisAccent);
+  font-size:22px;
+  font-weight:1000;
+  font-style:italic;
+  line-height:1;
+}
+.wisTrend{
+  margin-top:5px;
+  font-size:9px;
+  font-weight:900;
+  opacity:.96;
+}
+.wisSource{
+  margin-top:4px;
+  font-size:8px;
+  font-weight:900;
+  opacity:.8;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+@supports not (background:color-mix(in srgb,red 50%,black)){
+  .topbar,.bottombar{background:var(--theme)}
+}
+
+/* Compact bars: retain full width and reduce vertical footprint. */
+.topbar{height:60px;padding:0 14px;gap:12px}
+.brand{font-size:23px;flex-basis:210px}
+.topAlert{padding:5px 12px}
+.topAlertMain{font-size:15px}
+.topAlertMeta{margin-top:2px;font-size:10px}
+.liveBadge{padding:4px 7px}
+.bottombar{min-height:82px}
+.section{padding:6px 12px}
+.countCard{padding:4px 5px}
+.num{font-size:22px}
+.countLabel{margin-top:3px}
+.riskTitle{margin-bottom:4px;font-size:11px}
+.level{padding:5px 3px}
+.awareTitle{font-size:21px}
+.awareSub{margin-top:3px}
+.wisWrap{grid-template-columns:76px 1fr;gap:8px}
+.wisScoreBox{padding:4px}
+.wisNumber{font-size:29px}
+.wisOutOf{font-size:11px}
+.wisRating{font-size:17px;margin-top:2px}
+.wisTrend,.wisSource{margin-top:2px}
+
+/* Extra slim broadcast bars. */
+.topbar{height:42px;padding:0 12px;gap:10px;border-bottom-width:2px}
+.brand{font-size:19px;flex-basis:190px}
+.topAlert{padding:2px 10px;border-width:1px;line-height:1.1}
+.topAlertMain{font-size:13px}
+.topAlertMeta{font-size:9px;margin-top:1px}
+.liveClock{gap:7px}.liveBadge{padding:3px 6px;font-size:10px}.time{font-size:14px}.date{font-size:8px;margin-top:0}
+.bottombar{height:56px;min-height:56px;border-top-width:2px}
+.section{padding:3px 9px}
+.counts{gap:5px}.countCard{padding:2px 4px;border-radius:4px}.num{font-size:18px}.countLabel{font-size:8px;margin-top:2px}
+.riskTitle{font-size:10px;margin-bottom:3px}.level{padding:4px 2px;font-size:8px}
+.awareTitle{font-size:18px}.awareSub{font-size:8px;margin-top:2px}
+.wisWrap{grid-template-columns:64px 1fr;gap:7px}.wisScoreBox{padding:2px;border-radius:5px}.wisNumber{font-size:23px}.wisOutOf{font-size:9px}
+.wisTitle{font-size:9px}.wisRating{font-size:13px;margin-top:1px}.wisTrend,.wisSource{font-size:7px;margin-top:1px}
+/* Alert popups occupy only the existing center section of the 42px bar. */
+.alertSlot{flex:1;min-width:0;height:34px;position:relative;overflow:hidden}
+.alertSlot .topAlert{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+.topAlertMain{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alertPopup{position:absolute;inset:0;display:flex;align-items:center;gap:11px;padding:2px 10px;
+  border:1px solid rgba(255,255,255,.65);border-radius:6px;overflow:hidden;
+  color:var(--popupText,#fff);background:var(--popupColor,#8b0000);box-shadow:inset 0 0 14px rgba(0,0,0,.15)}
+.alertPopup[hidden]{display:none}
+.alertPopup:not([hidden]){animation:popupEnter .2s ease-out}
+@keyframes popupEnter{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.popupKind{flex:none;padding:3px 7px;border:1px solid currentColor;border-radius:3px;
+  font-size:10px;font-weight:900;letter-spacing:.6px;white-space:nowrap}
+.popupInfo{flex:1;min-width:0;text-align:left;line-height:1.1}
+.popupTitle{font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.popupArea{font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.popupExpires{flex:none;text-align:right;font-size:10px;font-weight:900;white-space:nowrap}
+.popupExpires span{display:block;font-size:13px;margin-top:1px}
+@media(prefers-reduced-motion:reduce){.alertPopup:not([hidden]){animation:none}}
+
+/* Shared control panel camera layout. Clear aperture, frame outside video. */
+.cameraLayer{position:absolute;inset:0;pointer-events:none}
+.cameraWindow{position:absolute;background:transparent;outline:2px solid var(--theme);
+  box-shadow:0 0 12px var(--glow);transition:outline-color .35s,box-shadow .35s}
+.cameraHeader{position:absolute;bottom:100%;left:-2px;right:-2px;height:26px;display:flex;align-items:center;padding:0 10px;
+  color:white;font-size:11px;font-weight:900;letter-spacing:.7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:var(--theme);background:linear-gradient(115deg,color-mix(in srgb,var(--theme) 75%,black 25%),color-mix(in srgb,var(--theme) 50%,black 50%));
+  text-shadow:0 1px 3px #000}
+.cameraHeader[hidden],.cameraWindow[hidden],.topbar[hidden],.bottombar[hidden],.section[hidden],.brand[hidden],.liveClock[hidden],.alertSlot[hidden]{display:none!important}
+.overlay.noPopups #alertPopup{display:none!important}
+.overlay.noPopups #topAlert{visibility:visible!important}
+.overlay.noTopAlert #topAlert{visibility:hidden!important}
+</style>
+</head>
+<body>
+<div class="overlay">
+  <div class="topbar">
+    <div class="brand">SHATTER WEATHER</div>
+
+    <div class="alertSlot">
+      <div class="topAlert" id="topAlert">
+        <div class="topAlertMain" id="topAlertMain">TOP ALERT: LOADING…</div>
+        <div class="topAlertMeta" id="topAlertMeta">COUNTY / AREA: -- • EXPIRES: --</div>
+      </div>
+      <div class="alertPopup" id="alertPopup" hidden role="status" aria-live="polite">
+        <div class="popupKind" id="popupKind">NEW WARNING</div>
+        <div class="popupInfo">
+          <div class="popupTitle" id="popupTitle"></div>
+          <div class="popupArea" id="popupArea"></div>
+        </div>
+        <div class="popupExpires">EXPIRES<span id="popupExpires"></span></div>
+      </div>
+    </div>
+
+    <div class="liveClock">
+      <div class="liveBadge">● LIVE</div>
+      <div class="clockText">
+        <div class="time" id="time">--:--</div>
+        <div class="date" id="date">---</div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="cameraLayer" id="cameraLayer"></div>
+
+  <div class="bottombar">
+    <div class="section">
+      <div class="counts">
+        <div class="countCard tor">
+          <div class="num" id="torCount">0</div>
+          <div class="countLabel">TORNADO<br>WARNINGS</div>
+        </div>
+        <div class="countCard svr">
+          <div class="num" id="svrCount">0</div>
+          <div class="countLabel">SEVERE T-STORM<br>WARNINGS</div>
+        </div>
+        <div class="countCard ffw">
+          <div class="num" id="ffwCount">0</div>
+          <div class="countLabel">FLASH FLOOD<br>WARNINGS</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="riskWrap">
+        <div class="riskTitle" id="riskTitle">STORM RISK TODAY • SPC DAY 1</div>
+        <div class="levels">
+          <div class="level marg" id="riskMarg">MARGINAL</div>
+          <div class="level slight" id="riskSlight">SLIGHT</div>
+          <div class="level enh" id="riskEnh">ENHANCED</div>
+          <div class="level mod" id="riskMod">MODERATE</div>
+          <div class="level high" id="riskHigh">HIGH</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="aware">
+        <div class="awareTitle">STAY WEATHER AWARE</div>
+        <div class="awareSub">MONITOR WARNINGS • RADAR • LOCAL OFFICIALS</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="wisWrap">
+        <div class="wisScoreBox">
+          <div class="wisNumber" id="wisNumber">--</div>
+          <div class="wisOutOf">/ 250</div>
+        </div>
+        <div class="wisDetail">
+          <div class="wisTitle">WEATHER INTENSITY SCORE</div>
+          <div class="wisRating" id="wisRating">LOADING</div>
+          <div class="wisTrend" id="wisTrend">LIVE SCORE</div>
+          <div class="wisSource" id="wisSource">LIVE WEATHER INTENSITY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/layout.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const wisHistory=[];
+
+function updateClock(){
+  const d=new Date();
+  $("time").textContent=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+  $("date").textContent=d.toLocaleDateString([],{
+    weekday:"short",month:"short",day:"numeric",year:"numeric"
+  }).toUpperCase();
+}
+updateClock();
+setInterval(updateClock,1000);
+
+function getParam(p,name){
+  const params=p.parameters||{};
+  let v=params[name];
+  if(v==null){
+    const k=Object.keys(params).find(x=>x.toLowerCase()===name.toLowerCase());
+    if(k) v=params[k];
+  }
+  return Array.isArray(v)?v.join(" ").toLowerCase():String(v||"").toLowerCase();
+}
+
+function classifyAlert(f){
+  const p=f.properties||{};
+  const event=(p.event||"").toLowerCase();
+  const text=((p.headline||"")+" "+(p.description||"")+" "+(p.instruction||"")).toLowerCase();
+
+  const torDamage=getParam(p,"tornadoDamageThreat");
+  const torDetect=getParam(p,"tornadoDetection");
+  const svrDamage=getParam(p,"thunderstormDamageThreat");
+  const floodDamage=getParam(p,"flashFloodDamageThreat");
+
+  if(event.includes("tornado warning")){
+    if(text.includes("tornado emergency"))
+      return {rank:100,label:"TORNADO EMERGENCY",color:"#3b0a57"};
+    if(text.includes("particularly dangerous situation")||text.includes(" pds "))
+      return {rank:95,label:"PDS TORNADO WARNING",color:"#050505"};
+    if(torDamage.includes("considerable")||text.includes("considerable damage threat"))
+      return {rank:90,label:"CONSIDERABLE TORNADO WARNING",color:"#00dff5"};
+    if(torDetect.includes("observed")||text.includes("observed"))
+      return {rank:85,label:"OBSERVED TORNADO WARNING",color:"#8b0000"};
+    return {rank:80,label:"TORNADO WARNING",color:"#ff2020"};
+  }
+
+  if(event.includes("severe thunderstorm warning")){
+    if(text.includes("particularly dangerous situation")||text.includes(" pds "))
+      return {rank:75,label:"PDS SEVERE THUNDERSTORM WARNING",color:"#050505"};
+    if(svrDamage.includes("destructive")||text.includes("destructive damage threat"))
+      return {rank:70,label:"DESTRUCTIVE SEVERE THUNDERSTORM WARNING",color:"#ff4f7b"};
+    if(svrDamage.includes("considerable")||text.includes("considerable damage threat"))
+      return {rank:65,label:"CONSIDERABLE SEVERE THUNDERSTORM WARNING",color:"#003b8f"};
+    return {rank:60,label:"SEVERE THUNDERSTORM WARNING",color:"#ff9d00"};
+  }
+
+  if(event.includes("flash flood warning")){
+    if(text.includes("flash flood emergency")||text.includes("flood emergency"))
+      return {rank:58,label:"FLASH FLOOD EMERGENCY",color:"#3b0a57"};
+    if(text.includes("particularly dangerous situation")||text.includes(" pds "))
+      return {rank:56,label:"PDS FLASH FLOOD WARNING",color:"#050505"};
+    if(floodDamage.includes("considerable")||text.includes("considerable"))
+      return {rank:54,label:"CONSIDERABLE FLASH FLOOD WARNING",color:"#00dff5"};
+    return {rank:50,label:"FLASH FLOOD WARNING",color:"#18c964"};
+  }
+
+  return null;
+}
+
+function formatExpire(p){
+  const exp=p.expires||p.ends;
+  if(!exp) return "UNKNOWN";
+  const d=new Date(exp);
+  if(isNaN(d)) return "UNKNOWN";
+  return d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+}
+
+// Stable NWS warning identity across CAP updates. VTEC retains the event number.
+const popupSeen=new Map();
+let popupBaseline=false;
+let popupActive=new Map();
+let popupQueue=[];
+let popupCurrent=null;
+let popupTimer=null;
+const POPUP_MS=7000;
+function warningKey(f){
+  const p=f.properties||{};
+  const vtec=getParam(p,"VTEC").toUpperCase();
+  const m=vtec.match(/\/[A-Z]\.[A-Z]{3}\.([A-Z0-9]{4})\.([A-Z]{2})\.([A-Z])\.(\d{4})\./);
+  if(m) return m.slice(1).join(".");
+  const refs=Array.isArray(p.references)?p.references:[];
+  // CAP identifiers normally change on an update; reuse a known referenced ID.
+  for(const ref of refs){
+    const id=ref.identifier||ref["@id"];
+    if(id && popupSeen.has(id)) return id;
+  }
+  return p.id||f.id||p["@id"]||[p.event,p.sender,p.onset,p.areaDesc].join("|");
+}
+function readablePopupText(hex){
+  const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255)
+    .map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));
+  const luminance=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+  return luminance>.179?"#080808":"#ffffff";
+}
+function displayNextPopup(){
+  if(popupCurrent) return;
+  popupQueue.sort((a,b)=>b.c.rank-a.c.rank);
+  while(popupQueue.length){
+    const item=popupQueue.shift();
+    const latest=popupActive.get(item.key);
+    if(!latest||latest.c.rank<item.c.rank) continue;
+    const p=latest.f.properties||{};
+    const exp=Date.parse(p.ends||p.expires||"");
+    if(Number.isFinite(exp)&&exp<=Date.now()) continue;
+    popupCurrent=item;
+    const box=$("alertPopup");
+    box.style.setProperty("--popupColor",latest.c.color);
+    box.style.setProperty("--popupText",readablePopupText(latest.c.color));
+    $("popupKind").textContent=item.kind;
+    $("popupTitle").textContent=latest.c.label;
+    $("popupArea").textContent=p.areaDesc||"AREA UNAVAILABLE";
+    $("popupExpires").textContent=formatExpire(p);
+    $("topAlert").style.visibility="hidden";
+    box.hidden=false;
+    popupTimer=setTimeout(()=>{
+      box.hidden=true;
+      $("topAlert").style.visibility="";
+      popupCurrent=null;
+      popupTimer=null;
+      displayNextPopup();
+    },POPUP_MS);
+    return;
+  }
+}
+function processWarningPopups(features){
+  const next=new Map();
+  for(const f of features){
+    const c=classifyAlert(f);
+    if(!c) continue;
+    const p=f.properties||{};
+    const expires=Date.parse(p.ends||p.expires||"");
+    if(Number.isFinite(expires)&&expires<=Date.now()) continue;
+    const key=warningKey(f);
+    const previous=next.get(key);
+    if(!previous||c.rank>previous.c.rank) next.set(key,{key,c,f});
+  }
+  popupActive=next;
+  for(const [key,item] of next){
+    const previous=popupSeen.get(key);
+    if(popupBaseline&&(!previous||item.c.rank>previous.rank)){
+      const queued=popupQueue.findIndex(q=>q.key===key);
+      const entry={...item,kind:previous?"WARNING UPGRADE":"NEW WARNING"};
+      if(queued!==-1) popupQueue[queued]=entry;
+      else popupQueue.push(entry);
+    }
+    popupSeen.set(key,{rank:Math.max(previous?.rank||0,item.c.rank),last:Date.now()});
+  }
+  for(const [key,seen] of popupSeen){
+    if(!next.has(key)&&Date.now()-seen.last>48*60*60*1000) popupSeen.delete(key);
+  }
+  popupBaseline=true;
+  popupQueue=popupQueue.filter(item=>next.has(item.key));
+  displayNextPopup();
+}
+let warningFetchBusy=false;
+async function updateWarnings(){
+  if(warningFetchBusy) return;
+  warningFetchBusy=true;
+  try{
+    const r=await fetch("https://api.weather.gov/alerts/active?region_type=land",{
+      headers:{
+        "Accept":"application/geo+json",
+        "User-Agent":"ShatterFullWeatherOverlayWIS/1.0"
+      },
+      cache:"no-store"
+    });
+    if(!r.ok) throw new Error(r.status);
+    const data=await r.json();
+    if(!Array.isArray(data.features)) throw new Error("Invalid NWS response");
+    const features=data.features;
+    processWarningPopups(features);
+
+    const events=features.map(f=>(f.properties?.event||"").toLowerCase());
+    $("torCount").textContent=events.filter(x=>x==="tornado warning").length;
+    $("svrCount").textContent=events.filter(x=>x==="severe thunderstorm warning").length;
+    $("ffwCount").textContent=events.filter(x=>x==="flash flood warning").length;
+
+    let top=null;
+    let topFeature=null;
+    for(const f of features){
+      const c=classifyAlert(f);
+      if(c && (!top || c.rank>top.rank)){
+        top=c;
+        topFeature=f;
+      }
+    }
+
+    if(!top){
+      document.documentElement.style.setProperty("--theme","#079cff");
+      document.documentElement.style.setProperty("--glow","rgba(7,156,255,.42)");
+      $("topAlertMain").textContent="TOP ALERT: NONE";
+      $("topAlertMeta").textContent="NO ACTIVE TRACKED TORNADO, SEVERE T-STORM, OR FLASH FLOOD WARNINGS";
+      return;
+    }
+
+    document.documentElement.style.setProperty("--theme",top.color);
+    document.documentElement.style.setProperty("--glow",top.color+"99");
+
+    const p=topFeature.properties||{};
+    let area=(p.areaDesc||"Unknown area").trim();
+    if(area.length>125) area=area.slice(0,122)+"…";
+
+    $("topAlertMain").textContent="TOP ALERT: "+top.label;
+    $("topAlertMeta").textContent="COUNTY / AREA: "+area+" • EXPIRES: "+formatExpire(p);
+
+  }catch(e){
+    $("topAlertMain").textContent="TOP ALERT: FEED UNAVAILABLE";
+    $("topAlertMeta").textContent="NWS ALERT FEED TEMPORARILY UNAVAILABLE";
+  }finally{
+    warningFetchBusy=false;
+  }
+}
+
+const SPC_URL=
+"https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/FeatureServer/1/query"+
+"?where=1%3D1&outFields=dn&returnGeometry=false&f=json";
+
+function clearRisk(){
+  ["riskMarg","riskSlight","riskEnh","riskMod","riskHigh"].forEach(id=>{
+    $(id).classList.remove("active");
+  });
+}
+
+function setRisk(dn){
+  clearRisk();
+  let label="NONE";
+  if(dn===3){$("riskMarg").classList.add("active");label="MARGINAL";}
+  else if(dn===4){$("riskSlight").classList.add("active");label="SLIGHT";}
+  else if(dn===5){$("riskEnh").classList.add("active");label="ENHANCED";}
+  else if(dn===6){$("riskMod").classList.add("active");label="MODERATE";}
+  else if(dn===8){$("riskHigh").classList.add("active");label="HIGH";}
+  else if(dn===2){label="GENERAL T-STORMS";}
+  $("riskTitle").textContent="STORM RISK TODAY • SPC DAY 1 • "+label;
+}
+
+async function updateSPC(){
+  try{
+    const r=await fetch(SPC_URL,{cache:"no-store"});
+    if(!r.ok) throw new Error(r.status);
+    const data=await r.json();
+    const dns=(data.features||[])
+      .map(f=>Number(f.attributes?.dn))
+      .filter(Number.isFinite);
+
+    if(!dns.length){
+      clearRisk();
+      $("riskTitle").textContent="STORM RISK TODAY • SPC DAY 1";
+      return 0;
+    }
+    const max = Math.max(...dns);
+    setRisk(max);
+    return max;
+  }catch(e){
+    clearRisk();
+    $("riskTitle").textContent="STORM RISK TODAY • SPC DATA UNAVAILABLE";
+    return 0;
+  }
+}
+
+function wisLabel(score){
+  if(score <= 25) return "QUIET";
+  if(score <= 50) return "LOW";
+  if(score <= 75) return "ELEVATED";
+  if(score <= 125) return "ACTIVE";
+  if(score <= 175) return "SEVERE";
+  if(score <= 200) return "INTENSE";
+  if(score <= 225) return "EXTREME";
+  return "MAX";
+}
+
+function scoreColor(score){
+  if(score <= 50) return "#3dff5d";
+  if(score <= 100) return "#ffe600";
+  if(score <= 150) return "#ff9b1a";
+  if(score <= 190) return "#ff3434";
+  if(score <= 225) return "#ff34f3";
+  return "#b56cff";
+}
+
+function calcWIS(counts, spcDn, topRank){
+  let score = 5;
+
+  // SPC Day 1 contribution
+  if(spcDn===2) score = Math.max(score,15);
+  if(spcDn===3) score = Math.max(score,35);
+  if(spcDn===4) score = Math.max(score,60);
+  if(spcDn===5) score = Math.max(score,90);
+  if(spcDn===6) score = Math.max(score,135);
+  if(spcDn===8) score = Math.max(score,175);
+
+  // Nationwide active-warning contribution
+  score += Math.min(70, counts.tor * 18);
+  score += Math.min(50, counts.svr * 2.5);
+  score += Math.min(30, counts.ffw * 2);
+
+  // Highest-impact warning boost
+  if(topRank >= 50) score = Math.max(score,80);
+  if(topRank >= 54) score = Math.max(score,95);
+  if(topRank >= 58) score = Math.max(score,110);
+  if(topRank >= 65) score = Math.max(score,125);
+  if(topRank >= 70) score = Math.max(score,145);
+  if(topRank >= 75) score = Math.max(score,165);
+  if(topRank >= 85) score = Math.max(score,190);
+  if(topRank >= 90) score = Math.max(score,210);
+  if(topRank >= 95) score = Math.max(score,230);
+  if(topRank >= 100) score = 250;
+
+  return Math.max(1, Math.min(250, Math.round(score)));
+}
+
+function renderWIS(score){
+  score = Math.max(1, Math.min(250, Math.round(score)));
+  $("wisNumber").textContent = score;
+  $("wisRating").textContent = wisLabel(score);
+  const c = scoreColor(score);
+  document.documentElement.style.setProperty("--wisAccent", c);
+
+  wisHistory.push({t:Date.now(), v:score});
+  while(wisHistory.length > 120) wisHistory.shift();
+
+  const hourAgo = Date.now() - 60*60*1000;
+  const past = wisHistory.find(x => x.t >= hourAgo) || wisHistory[0];
+  const delta = score - past.v;
+  const sign = delta >= 0 ? "+" : "";
+  $("wisTrend").textContent = (Math.abs(delta) < 0.01 ? "NO CHANGE PAST HOUR" : sign + delta.toFixed(1) + " PAST HOUR");
+  $("wisSource").textContent = "LIVE SCORE FROM WARNINGS + SPC";
+}
+
+async function updateWIS(){
+  try{
+    const [nwsRes, spcDn] = await Promise.all([
+      fetch("https://api.weather.gov/alerts/active?region_type=land",{
+        headers:{
+          "Accept":"application/geo+json",
+          "User-Agent":"ShatterFullWeatherOverlayWIS/1.0"
+        },
+        cache:"no-store"
+      }).then(r => r.json()),
+      updateSPC()
+    ]);
+
+    const features = nwsRes.features || [];
+    const events = features.map(f => (f.properties?.event || "").toLowerCase());
+    const counts = {
+      tor: events.filter(x => x === "tornado warning").length,
+      svr: events.filter(x => x === "severe thunderstorm warning").length,
+      ffw: events.filter(x => x === "flash flood warning").length
+    };
+
+    let topRank = 0;
+    for(const f of features){
+      const c = classifyAlert(f);
+      if(c && c.rank > topRank) topRank = c.rank;
+    }
+
+    renderWIS(calcWIS(counts, spcDn, topRank));
+  }catch(e){
+    $("wisNumber").textContent = "--";
+    $("wisRating").textContent = "UNAVAILABLE";
+    $("wisTrend").textContent = "LIVE DATA UNAVAILABLE";
+    $("wisSource").textContent = "CHECK NWS/SPC FEEDS";
+  }
+}
+
+updateWarnings();
+updateSPC();
+updateWIS();
+
+setInterval(updateWarnings,15000);
+setInterval(updateSPC,300000);
+setInterval(updateWIS,30000);
+</script>
+<script>
+(() => {
+  const root=document.querySelector('.overlay');
+  const el=(s)=>document.querySelector(s);
+  const sections=[...document.querySelectorAll('.bottombar .section')];
+  let last="";
+  function apply(s){
+    const hash=JSON.stringify(s);
+    if(hash===last)return;
+    last=hash;
+    const l=s.layers;
+    el('.topbar').hidden=!l.topBar;
+    el('.bottombar').hidden=!l.bottomBar || ![l.counts,l.risk,l.aware,l.wis].some(Boolean);
+    el('.brand').hidden=!l.brand;
+    el('.liveClock').hidden=!l.clock;
+    el('.alertSlot').hidden=!(l.topAlert||l.popups);
+    root.classList.toggle('noPopups',!l.popups);
+    root.classList.toggle('noTopAlert',!l.topAlert);
+    sections.forEach((e,i)=>e.hidden=![l.counts,l.risk,l.aware,l.wis][i]);
+    const visible=sections.filter(e=>!e.hidden).length;
+    el('.bottombar').style.gridTemplateColumns=visible===4?'1.25fr 1.05fr 1.2fr 1fr':`repeat(${Math.max(1,visible)}, minmax(0,1fr))`;
+    const layer=document.getElementById('cameraLayer');
+    layer.replaceChildren();
+    ShatterLayout.boxes(s).forEach((b,i)=>{
+      const box=document.createElement('div');box.className='cameraWindow';
+      Object.assign(box.style,{left:b.x/1920*100+'%',top:b.y/1080*100+'%',width:b.w/1920*100+'%',height:b.h/1080*100+'%'});
+      const h=document.createElement('div');h.className='cameraHeader';
+      h.textContent=s.labels[i]||('CAMERA '+(i+1));h.hidden=!s.cameraLabels;
+      box.append(h);layer.append(box);
+    });
+  }
+  const room=new URLSearchParams(location.search).get('room')||'';
+  const key='shatter.overlay.'+room;
+  let initial=ShatterLayout.defaults();
+  try{if(room&&localStorage.getItem(key))initial=JSON.parse(localStorage.getItem(key))}catch(e){}
+  apply(initial);
+  let busy=false;
+  async function sync(){
+    if(busy||!(/^[0-9a-f]{64}$/.test(room)))return;
+    busy=true;
+    try{
+      let r=await fetch('/api/settings?room='+encodeURIComponent(room),{cache:'no-store'});
+      if(!r.ok)throw Error(r.status);
+      const settings=await r.json();apply(settings);
+      try{localStorage.setItem(key,JSON.stringify(settings))}catch(e){}
+    }catch(e){}finally{busy=false}
+  }
+  sync();setInterval(sync,900);
+})();
+</script>
+</body>
+</html>
