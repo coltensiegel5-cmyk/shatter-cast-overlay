@@ -1,5 +1,9 @@
-/* One layout engine for controller preview and OBS overlay. 1920 × 1080 reference canvas. */
+/* One layout engine for controller preview and OBS overlay. 1280 × 720 reference canvas. */
 (function(g){
+  const WIDTH=1280, HEIGHT=720, TOP=34, BOTTOM=46, HEADER=20;
+  // Keep the previously stored 1080p width units so existing rooms and URLs migrate automatically.
+  const displayWidth=s=>Math.max(112,Math.min(432,Math.round(s.cameraWidth/24)*16));
+  const storedWidth=w=>Math.max(160,Math.min(640,Math.round(w*1.5)));
   const sourceSites={obs:"",weatherwise:"https://web.weatherwise.app/",weatherfront:"https://app.weatherfront.com/",youtube:"https://www.youtube.com/",roadze:"https://roadze.com/"};
   const sourceNames={obs:"OBS / manual",weatherwise:"WeatherWise • storm chasers",weatherfront:"WeatherFront • storm chasers",youtube:"YouTube • cameras",roadze:"Roadze • cameras"};
   const blankSource=()=>({provider:"obs",mode:"manual",url:""});
@@ -38,17 +42,17 @@
   }
   function boxes(s){
     const n=s.cameraCount;if(!n)return [];
-    const W=1920,H=1080,margin=16,gap=14,head=s.cameraLabels?26:0;
-    const top=(s.layers.topBar?42:0)+margin;
+    const W=WIDTH,H=HEIGHT,margin=12,gap=10,head=s.cameraLabels?HEADER:0;
+    const top=(s.layers.topBar?TOP:0)+margin;
     const hasBottom=s.layers.bottomBar&&[s.layers.counts,s.layers.risk,s.layers.aware,s.layers.wis].some(Boolean);
-    const bottom=H-(hasBottom?56:0)-20;
+    const bottom=H-(hasBottom?BOTTOM:0)-14;
     const cols=s.cameraLayout==="bottom"?n:(n>3?2:1);
     const rows=Math.ceil(n/cols);
     // In a stack, preserve a substantial part of the radar even for larger camera sizes.
     const widthBudget=s.cameraLayout==="bottom"?W-2*margin:Math.min(W-2*margin,Math.floor(W*.62));
-    const width=Math.floor(Math.min(s.cameraWidth,(widthBudget-(cols-1)*gap)/cols,
+    const width=Math.floor(Math.min(displayWidth(s),(widthBudget-(cols-1)*gap)/cols,
       ((bottom-top-(rows-1)*gap)/rows-head)*16/9)/16)*16;
-    const w=Math.max(96,width),h=w*9/16;
+    const w=Math.max(64,width),h=w*9/16;
     const out=[];
     for(let i=0;i<n;i++){
       const col=i%cols,row=Math.floor(i/cols);
@@ -58,5 +62,5 @@
     }
     return out;
   }
-  g.ShatterLayout={defaults,boxes,normalize,safeUrl,youtubeId,sourceSites,sourceNames};
+  g.ShatterLayout={WIDTH,HEIGHT,TOP,BOTTOM,HEADER,displayWidth,storedWidth,defaults,boxes,normalize,safeUrl,youtubeId,sourceSites,sourceNames};
 })(typeof window!=="undefined"?window:globalThis);

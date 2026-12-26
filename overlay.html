@@ -22,7 +22,11 @@ html,body{
 }
 .overlay{
   position:absolute;
-  inset:0;
+  width:1280px;
+  height:720px;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(var(--fit,1));
+  transform-origin:center;
   pointer-events:none;
 }
 .topbar,.bottombar{
@@ -329,6 +333,27 @@ html,body{
 .overlay.noPopups #alertPopup{display:none!important}
 .overlay.noPopups #topAlert{visibility:visible!important}
 .overlay.noTopAlert #topAlert{visibility:hidden!important}
+/* Native HD canvas: bars and labels are sized for 1280 × 720. */
+.topbar{height:34px;padding:0 9px;gap:8px}
+.brand{flex-basis:180px;font-size:17px;white-space:nowrap}
+.liveClock{flex-basis:165px;gap:6px}
+.alertSlot{height:28px}
+.topAlert{padding:1px 8px}
+.topAlertMain{font-size:12px}.topAlertMeta{font-size:8px}
+.alertPopup{gap:8px;padding:1px 8px}.popupKind{font-size:9px;padding:2px 5px}
+.popupTitle{font-size:12px}.popupArea{font-size:9px;margin-top:1px}
+.popupExpires{font-size:9px}.popupExpires span{font-size:11px}
+.bottombar{height:46px;min-height:46px}
+.section{padding:1px 7px}
+.num{font-size:17px}.countCard{padding:1px 3px}
+.riskTitle{margin-bottom:2px}.level{padding:3px 1px}
+.awareTitle{font-size:16px}
+.wisWrap{grid-template-columns:56px 1fr;gap:6px}
+.wisNumber{font-size:21px}.wisTitle{font-size:8px}.wisRating{font-size:12px}
+.wisTrend,.wisSource{line-height:1;margin-top:1px}
+.cameraHeader{height:20px;padding:0 7px;font-size:10px}
+.cameraWindow{outline-width:1px}
+.cameraHeader{left:-1px;right:-1px}
 </style>
 </head>
 <body>
@@ -804,6 +829,8 @@ setInterval(updateWIS,30000);
 <script>
 (() => {
   const root=document.querySelector('.overlay');
+  function fitCanvas(){root.style.setProperty('--fit',Math.min(window.innerWidth/ShatterLayout.WIDTH,window.innerHeight/ShatterLayout.HEIGHT))}
+  fitCanvas();window.addEventListener('resize',fitCanvas);
   const el=(s)=>document.querySelector(s);
   const sections=[...document.querySelectorAll('.bottombar .section')];
   let last="";
@@ -861,7 +888,7 @@ setInterval(updateWIS,30000);
         const h=document.createElement('div');h.className='cameraHeader';
         box.append(media,h);layer.append(box);slot={box,media,h,signature:null,refresh:null};slots.set(i,slot);
       }
-      Object.assign(slot.box.style,{left:b.x/1920*100+'%',top:b.y/1080*100+'%',width:b.w/1920*100+'%',height:b.h/1080*100+'%'});
+      Object.assign(slot.box.style,{left:b.x/ShatterLayout.WIDTH*100+'%',top:b.y/ShatterLayout.HEIGHT*100+'%',width:b.w/ShatterLayout.WIDTH*100+'%',height:b.h/ShatterLayout.HEIGHT*100+'%'});
       slot.h.textContent=s.labels[i]||('CAMERA '+(i+1));slot.h.hidden=!s.cameraLabels;
       updateMedia(slot,s.sources[i],b);
     });
