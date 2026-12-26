@@ -142,7 +142,7 @@ async function init(){
     // mounted as controls change; its room polling updates the actual renderer.
     const frame=$('livePreview');
     frame.addEventListener('load',()=>{$('previewLoading').hidden=true;frame.hidden=false},{once:true});
-    frame.src=url;
+    frame.src=url+"&preview=1";
     // Recreate the server session after a free-host restart using saved browser settings.
     setInterval(async()=>{if(sending||dirty)return;try{let r=await fetch('/api/settings?room='+room,{cache:'no-store'});if(!r.ok){dirty=true;push()}else status('Connected · live updates','ready')}catch(e){status('Disconnected · retrying','error');dirty=true;push()}},10000);
   }catch(e){status('Cannot connect · use HTTPS or localhost','error')}
