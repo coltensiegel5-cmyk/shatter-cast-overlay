@@ -38,8 +38,22 @@ def validate(data):
         raise ValueError("Invalid labels")
     layers=data.get("layers")
     if not isinstance(layers,dict) or any(type(layers.get(k)) is not bool for k in LAYERS): raise ValueError("Invalid layers")
+    sources=data.get("sources",[{"provider":"obs","mode":"manual","url":""} for _ in range(6)])
+    if not isinstance(sources,list) or len(sources)!=6: raise ValueError("Invalid camera sources")
+    clean=[]
+    for source in sources:
+        if not isinstance(source,dict): raise ValueError("Invalid camera source")
+        provider=source.get("provider"); mode=source.get("mode"); url=source.get("url","")
+        if provider not in ("obs","weatherwise","weatherfront","youtube","roadze") or mode not in ("manual","youtube","image","video"):
+            raise ValueError("Invalid camera source type")
+        if not isinstance(url,str) or len(url)>2048 or any(ch.isspace() or ord(ch)<32 or ch=="\\" for ch in url): raise ValueError("Invalid source URL")
+        if url:
+            u=urlsplit(url)
+            if u.scheme!="https" or not u.hostname or u.username is not None or u.password is not None: raise ValueError("Use a public HTTPS URL")
+            if mode=="youtube" and not re.fullmatch(r"https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}",url): raise ValueError("Invalid YouTube video URL")
+        clean.append({"provider":provider,"mode":mode,"url":url})
     return {"cameraCount":count,"cameraWidth":width,"cameraLayout":data["cameraLayout"],"cameraLabels":data["cameraLabels"],
-            "labels":[v[:70] for v in labels],"layers":{k:layers[k] for k in LAYERS}}
+            "sources":clean,"labels":[v[:70] for v in labels],"layers":{k:layers[k] for k in LAYERS}}
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -48,7 +62,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type",typ)
         self.send_header("Content-Length",str(len(body)))
         self.send_header("Cache-Control","no-store")
-        self.send_header("Referrer-Policy","no-referrer")
+        self.send_header("Referrer-Policy","strict-origin")
         self.send_header("X-Content-Type-Options","nosniff")
         self.end_headers()
         self.wfile.write(body)

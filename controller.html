@@ -5,6 +5,7 @@
 header{height:68px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,54px);background:#101722}.brand{font-size:23px;font-weight:950;font-style:italic;letter-spacing:1px;line-height:1.1}.brand span{color:var(--accent)}.sub{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-style:normal;font-weight:700}.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:#c39043}.status.ready .dot{background:var(--green);box-shadow:0 0 10px #42d8a277}.status.error .dot{background:#f75b71}
 main{max-width:1420px;margin:auto;padding:26px clamp(16px,3.3vw,42px) 50px}.pageTitle{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:20px}h1{font-size:26px;line-height:1.2;margin:0 0 4px;letter-spacing:-.6px}.muted{color:var(--muted)}.small{font-size:12px}h2{font-size:15px;margin:0 0 16px;font-weight:800}.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;min-width:0}.mainGrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}.stack{display:grid;gap:16px}.titleRow{display:flex;justify-content:space-between;align-items:center;gap:10px}.preview{position:relative;background-color:#0c1420;background-image:linear-gradient(#18283a 1px,transparent 1px),linear-gradient(90deg,#18283a 1px,transparent 1px);background-size:28px 28px;aspect-ratio:16/9;overflow:hidden;border:1px solid #37445a;border-radius:6px;container-type:inline-size}.previewSpace{position:absolute;inset:0;display:grid;place-items:center;color:#50677c;font-size:12px;letter-spacing:2px;font-weight:700}.previewBar{position:absolute;left:0;right:0;background:linear-gradient(90deg,#126699,#065586);display:flex;align-items:center;justify-content:space-around;font-size:clamp(3px,1cqw,9px);font-weight:850;color:white;overflow:hidden;gap:4px;padding:0 5px}.previewTop{top:0;height:3.88889%}.previewBottom{bottom:0;height:5.18519%}.previewBar[hidden]{display:none}.previewCamera{position:absolute;border:1px solid #33b4ff;background:#09131b80;display:grid;place-items:center;font-size:clamp(4px,1.5cqw,13px);font-weight:800;color:#73c9ff}.previewLabel{position:absolute;bottom:100%;left:-1px;right:-1px;height:1.35417cqw;display:flex;align-items:center;background:#116698;font-size:clamp(4px,.98cqw,9px);padding:0 3px;color:white;overflow:hidden;white-space:nowrap}.previewLabel[hidden]{display:none}
 button,input,select{font:inherit}button{border:1px solid #354961;border-radius:7px;background:#1a283a;color:var(--text);padding:9px 13px;cursor:pointer;font-weight:700}button:hover{background:#23364d}button.primary{background:#087bd0;border-color:#159bf5;color:#fff}button.primary:hover{background:#108fe6}button.active{background:#0b517d;border-color:#2ca9ff;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}.buttonRow{display:flex;gap:6px;flex-wrap:wrap}.countRow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.countRow button{padding:10px 4px;min-width:0}.field{margin-top:16px}.field label,.fieldTitle{display:block;font-weight:750;margin-bottom:7px}.widthRow{display:flex;align-items:center;gap:10px}.widthRow output{font-weight:800;min-width:64px;text-align:right}.widthRow input{flex:1;min-width:0;accent-color:var(--accent)}.labelGrid{display:grid;gap:8px;grid-template-columns:1fr 1fr}.labelGrid label{font-size:11px;color:var(--muted);margin:0}.labelGrid input{display:block;width:100%;margin-top:4px;background:#0d1521;border:1px solid #304158;border-radius:6px;padding:8px 9px;color:var(--text)}.switches{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px}.switch{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:#0e1722;border:1px solid #243448;border-radius:7px;padding:9px 10px;font-size:12px;font-weight:650}.switch input{accent-color:#0e9dff;width:16px;height:16px;flex:none}.switch:has(input:disabled){opacity:.5}.obsLink{display:flex;gap:8px;margin:9px 0 8px}.obsLink input{width:100%;min-width:0;flex:1;border:1px solid #32465e;border-radius:6px;background:#0d1521;color:#b7d1eb;padding:9px;text-overflow:ellipsis}.links{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.links a{color:#6cc4ff;font-size:12px;text-decoration:none}.links a:hover{text-decoration:underline}.tableWrap{overflow:auto}table{width:100%;font-size:12px;border-collapse:collapse;text-align:left;white-space:nowrap}th{color:var(--muted);font-weight:650;padding:7px 6px;border-bottom:1px solid var(--border)}td{padding:8px 6px;border-bottom:1px solid #243143;font-variant-numeric:tabular-nums}td:first-child{max-width:175px;overflow:hidden;text-overflow:ellipsis}.note{font-size:12px;color:var(--muted);margin:10px 0 0}.errorText{color:#ff8b96}.reset{font-size:12px;padding:7px 10px}
+.sourceList{display:grid;gap:10px}.sourceCard{padding:12px;background:#0d1521;border:1px solid #304158;border-radius:8px}.sourceCard h3{font-size:12px;color:#b7d1eb;margin:0 0 9px}.sourceCard label{display:block;font-size:11px;color:var(--muted);margin:7px 0 3px}.sourceCard select,.sourceCard input{width:100%;min-width:0;background:#152336;color:var(--text);border:1px solid #354961;border-radius:6px;padding:8px;font:inherit}.sourceCard .urlRow{display:flex;gap:6px}.sourceCard .urlRow input{flex:1}.sourceCard .urlRow button{padding:7px 10px}.sourceCard .links{margin-top:8px}.sourceCard .note{margin:5px 0 0}.sourceMessage{font-size:11px;color:#ffb36e;min-height:0}.sourceMessage:empty{display:none}
 @media(max-width:850px){.mainGrid{grid-template-columns:1fr}.labelGrid,.switches{grid-template-columns:1fr 1fr}}@media(max-width:420px){.labelGrid,.switches{grid-template-columns:1fr}.card{padding:13px}.countRow{gap:4px}.countRow button{font-size:12px}}
 </style></head><body>
 <header><div><div class="brand">SHATTER <span>CAST</span></div><div class="sub">Overlay control room</div></div><div id="status" class="status"><span class="dot"></span><span id="statusText">Connecting</span></div></header>
@@ -15,13 +16,14 @@ button,input,select{font:inherit}button{border:1px solid #354961;border-radius:7
 <div class="preview" id="preview"><div class="previewSpace">RADAR / STREAM AREA</div><div class="previewBar previewTop" id="pvTop"></div><div id="pvCameras"></div><div class="previewBar previewBottom" id="pvBottom"></div></div>
 <p class="note">Layout preview only. Live warnings, SPC outlook and weather intensity update in the OBS overlay itself.</p>
 </section>
-<section class="card"><h2>OBS browser source</h2><div class="obsLink"><input id="obsUrl" aria-label="OBS overlay link" readonly placeholder="Connecting…"><button class="primary" id="copy" disabled>Copy link</button></div><div class="links"><a id="openOverlay" target="_blank" rel="noopener" hidden>Open overlay</a><span class="muted small">Source width 1920 · height 1080</span></div><p class="note">Put the overlay above your camera sources and radar. The camera windows are transparent, not video feeds.</p></section>
-<section class="card"><h2>Camera source positions</h2><div class="tableWrap"><table><thead><tr><th>Source</th><th>X</th><th>Y</th><th>Width</th><th>Height</th></tr></thead><tbody id="coords"></tbody></table></div><p class="note">Use these values in OBS → Transform → Edit Transform, with top-left positional alignment. Crop your camera to 16:9. Moving frames here doesn't move the OBS video sources themselves.</p></section>
+<section class="card"><h2>OBS browser source</h2><div class="obsLink"><input id="obsUrl" aria-label="OBS overlay link" readonly placeholder="Connecting…"><button class="primary" id="copy" disabled>Copy link</button></div><div class="links"><a id="openOverlay" target="_blank" rel="noopener" hidden>Open overlay</a><span class="muted small">Source width 1920 · height 1080</span></div><p class="note">Put the overlay above the radar. Embedded feeds appear directly in the boxes; for OBS capture mode, place your camera source underneath the transparent window.</p></section>
+<section class="card"><h2>Camera source positions</h2><div class="tableWrap"><table><thead><tr><th>Source</th><th>X</th><th>Y</th><th>Width</th><th>Height</th></tr></thead><tbody id="coords"></tbody></table></div><p class="note">For capture mode, use these values in OBS → Transform → Edit Transform, with top-left positional alignment. Crop your camera to 16:9. Moving frames here doesn't move the OBS video sources themselves.</p></section>
 </div><div class="stack">
 <section class="card"><h2>Camera / storm chaser boxes</h2><div class="countRow" id="counts"></div>
 <div class="field"><div class="fieldTitle">Position</div><div class="buttonRow" id="layouts"><button data-layout="right">Right side</button><button data-layout="left">Left side</button><button data-layout="bottom">Bottom row</button></div></div>
 <div class="field"><label for="cameraWidth">Camera size</label><div class="widthRow"><input type="range" min="160" max="640" step="16" id="cameraWidth"><output id="widthValue"></output></div><p class="note">Boxes automatically shrink to fit when more cameras are selected.</p></div>
 <div class="field"><label class="switch">Show camera labels<input type="checkbox" id="cameraLabels"></label></div><div class="field labelGrid" id="labels"></div></section>
+<section class="card"><h2>Camera &amp; chaser sources</h2><div class="sourceList" id="sources"></div><p class="note" id="emptySources" hidden>Select at least one camera box above.</p><p class="note">Choose a provider for each box. YouTube supports embeddable video links; WeatherWise, WeatherFront and Roadze can be opened for OBS capture or used with an authorized public media link. Use only feeds you have permission to rebroadcast. Never paste private or signed URLs: anyone with your OBS link can read the selected sources.</p></section>
 <section class="card"><h2>Overlay elements</h2><div class="switches" id="layers"></div></section>
 </div></div></main>
 <script src="/layout.js"></script>
@@ -32,14 +34,69 @@ let token='',room='',settings=ShatterLayout.defaults(),ready=false,sending=false
 function status(t,kind=''){ $('statusText').textContent=t;$('status').className='status '+kind; }
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify({token,settings}))}catch(e){}}
 function make(tag,cls,text){let e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+const sourceCards=[];
+const methods={manual:'OBS capture (transparent)',youtube:'YouTube player',image:'Direct image / camera snapshot',video:'Direct MP4 / WebM video'};
+function fillSelect(select,options){for(const [key,label] of Object.entries(options)){const o=make('option','',label);o.value=key;select.append(o)}}
+function buildSourceCards(){
+  for(let i=0;i<6;i++){
+    const card=make('div','sourceCard'),head=make('h3','','Camera '+(i+1));
+    const provider=make('select'),mode=make('select'),url=make('input'),apply=make('button','','Apply');
+    provider.id='provider'+i;mode.id='mode'+i;url.id='sourceUrl'+i;url.type='url';url.maxLength=2048;url.autocomplete='off';url.spellcheck=false;
+    fillSelect(provider,ShatterLayout.sourceNames);fillSelect(mode,methods);
+    const label=(name,id)=>{const l=make('label','',name);l.htmlFor=id;return l};
+    const urlRow=make('div','urlRow');urlRow.append(url,apply);
+    const links=make('div','links'),open=make('a','','Open provider'),clear=make('button','reset','Clear link');
+    open.target='_blank';open.rel='noopener noreferrer';links.append(open,clear);
+    const note=make('p','note'),message=make('p','sourceMessage');message.setAttribute('aria-live','polite');
+    const c={card,head,provider,mode,url,open,note,message,applied:null};sourceCards.push(c);
+    card.append(head,label('Provider',provider.id),provider,label('Playback',mode.id),mode,label('Source link (optional for OBS capture)',url.id),urlRow,links,note,message);
+    $('sources').append(card);
+    const changeSource=(providerName,modeName)=>{settings.sources[i]={provider:providerName,mode:modeName,url:''};url.value='';c.applied=null;message.textContent='';changed(true)};
+    provider.onchange=()=>changeSource(provider.value,provider.value==='youtube'?'youtube':'manual');
+    mode.onchange=()=>changeSource(provider.value,mode.value);
+    apply.onclick=()=>{
+      let value=url.value.trim();const m=mode.value;
+      if(value){
+        if(m==='youtube'){
+          const id=ShatterLayout.youtubeId(value);
+          if(!id){message.textContent='Enter a valid YouTube video or live-stream URL.';return}
+          value='https://www.youtube.com/watch?v='+id;
+        }else{
+          const safe=ShatterLayout.safeUrl(value);
+          if(!safe){message.textContent='Enter a public HTTPS link.';return}value=safe;
+        }
+      }
+      settings.sources[i].url=value;url.value=value;c.applied=null;message.textContent=value?'Source saved.':'Source cleared.';changed(true);
+    };
+    url.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();apply.click()}};
+    clear.onclick=()=>{url.value='';apply.click()};
+  }
+}
+function refreshSourceCards(){
+  $('emptySources').hidden=settings.cameraCount!==0;
+  const boxes=ShatterLayout.boxes(settings);
+  sourceCards.forEach((c,i)=>{
+    const v=settings.sources[i];c.card.hidden=i>=settings.cameraCount;
+    c.provider.value=v.provider;c.mode.value=v.mode;
+    const signature=JSON.stringify(v);
+    if(c.applied!==signature){c.url.value=v.url;c.applied=signature}
+    c.url.placeholder=v.mode==='youtube'?'https://www.youtube.com/watch?v=…':v.mode==='manual'?'Optional source page URL':'https://… public media link';
+    const link=(v.mode==='manual'&&v.url)||ShatterLayout.sourceSites[v.provider]||'';
+    c.open.hidden=!link;if(link)c.open.href=link;
+    c.open.textContent=v.provider==='obs'?'Open source page':'Open '+ShatterLayout.sourceNames[v.provider].split(' • ')[0];
+    c.note.textContent=v.mode==='manual'?'Open the source, capture it in OBS, and place it under this box.':v.mode==='youtube'?'Public embeddable videos only; playback starts muted. If blocked, use OBS capture.':v.mode==='image'?'Use a direct public image or snapshot URL (refreshes every 45 seconds).':'Use a browser-playable public MP4 or WebM URL, not a webpage. Playback is muted.';
+    if(v.mode==='youtube'&&boxes[i]&&(boxes[i].w<200||boxes[i].h<200))c.note.textContent+=' Enlarge this box (YouTube requires at least 200 × 200).';
+  });
+}
 function buildControls(){
   for(let i=0;i<=6;i++){let b=make('button','',i);b.dataset.count=i;b.onclick=()=>{settings.cameraCount=i;changed(true)};$('counts').append(b)}
   for(let b of $('layouts').querySelectorAll('button'))b.onclick=()=>{settings.cameraLayout=b.dataset.layout;changed(true)};
   $('cameraWidth').oninput=e=>{settings.cameraWidth=Number(e.target.value);changed(false)};
   $('cameraLabels').onchange=e=>{settings.cameraLabels=e.target.checked;changed(false)};
   for(let i=0;i<6;i++){let l=make('label','', 'CAMERA '+(i+1)),input=document.createElement('input');input.maxLength=70;input.dataset.label=i;input.oninput=()=>{settings.labels[i]=input.value;changed(false)};l.append(input);$('labels').append(l)}
+  buildSourceCards();
   for(const [k,label] of Object.entries(layerNames)){let l=make('label','switch',label),i=document.createElement('input');i.type='checkbox';i.dataset.layer=k;i.onchange=()=>{settings.layers[k]=i.checked;changed(false)};l.append(i);$('layers').append(l)}
-  $('reset').onclick=()=>{if(confirm('Reset the overlay and all camera layouts?')){settings=ShatterLayout.defaults();changed(true)}}
+  $('reset').onclick=()=>{if(confirm('Reset the overlay and all camera layouts?')){settings=ShatterLayout.defaults();sourceCards.forEach(c=>{c.applied=null;c.message.textContent=''});changed(true)}}
   $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('obsUrl').value);$('copy').textContent='Copied!';setTimeout(()=>$('copy').textContent='Copy link',1500)}catch(e){$('obsUrl').select();document.execCommand('copy')}}
 }
 function refreshControls(){
@@ -49,6 +106,7 @@ function refreshControls(){
   $('cameraLabels').checked=settings.cameraLabels;
   $('labels').querySelectorAll('input').forEach((e,i)=>{e.parentElement.hidden=i>=settings.cameraCount;if(document.activeElement!==e)e.value=settings.labels[i]});
   $('layers').querySelectorAll('input').forEach(e=>{e.checked=settings.layers[e.dataset.layer]});
+  refreshSourceCards();
 }
 function render(){
   const ls=settings.layers,bs=ShatterLayout.boxes(settings);
@@ -60,7 +118,7 @@ function render(){
   $('pvCameras').replaceChildren();$('coords').replaceChildren();
   if(!bs.length){let tr=document.createElement('tr'),td=make('td','','No camera boxes');td.colSpan=5;tr.append(td);$('coords').append(tr)}
   bs.forEach((b,i)=>{
-    const camera=make('div','previewCamera','CAM '+(i+1));Object.assign(camera.style,{left:b.x/1920*100+'%',top:b.y/1080*100+'%',width:b.w/1920*100+'%',height:b.h/1080*100+'%'});
+    const camera=make('div','previewCamera',settings.sources[i].provider==='obs'?'CAM '+(i+1):ShatterLayout.sourceNames[settings.sources[i].provider].split(' • ')[0]);Object.assign(camera.style,{left:b.x/1920*100+'%',top:b.y/1080*100+'%',width:b.w/1920*100+'%',height:b.h/1080*100+'%'});
     const title=make('div','previewLabel',settings.labels[i]||('CAMERA '+(i+1)));title.hidden=!settings.cameraLabels;camera.append(title);$('pvCameras').append(camera);
     const tr=document.createElement('tr');[settings.labels[i]||('CAMERA '+(i+1)),b.x,b.y,b.w,b.h].forEach(v=>tr.append(make('td','',v)));$('coords').append(tr)
   });
@@ -82,7 +140,7 @@ async function init(){
   try{
     let saved=null;
     try{saved=JSON.parse(localStorage.getItem(STORAGE))}catch(e){}
-    if(saved&&/^[0-9a-f]{64}$/.test(saved.token)){token=saved.token;if(saved.settings&&saved.settings.layers&&Array.isArray(saved.settings.labels))settings=saved.settings}
+    if(saved&&/^[0-9a-f]{64}$/.test(saved.token)){token=saved.token;if(saved.settings&&saved.settings.layers&&Array.isArray(saved.settings.labels))settings=ShatterLayout.normalize(saved.settings)}
     else token=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
     room=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('');
     persist();ready=true;const url=location.origin+'/overlay?room='+room;$('obsUrl').value=url;$('openOverlay').href=url;$('openOverlay').hidden=false;$('copy').disabled=false;

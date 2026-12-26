@@ -324,6 +324,7 @@ html,body{
   color:white;font-size:11px;font-weight:900;letter-spacing:.7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   background:var(--theme);background:linear-gradient(115deg,color-mix(in srgb,var(--theme) 75%,black 25%),color-mix(in srgb,var(--theme) 50%,black 50%));
   text-shadow:0 1px 3px #000}
+.cameraMedia{position:absolute;inset:0;overflow:hidden}.cameraMedia iframe,.cameraMedia img,.cameraMedia video{display:block;width:100%;height:100%;object-fit:contain;border:0;background:#000;pointer-events:auto}.cameraMedia .feedStatus{position:absolute;inset:0;display:grid;place-items:center;padding:8px;text-align:center;font-size:13px;color:white;background:#111a2599}.cameraMedia .feedStatus[hidden]{display:none!important}
 .cameraHeader[hidden],.cameraWindow[hidden],.topbar[hidden],.bottombar[hidden],.section[hidden],.brand[hidden],.liveClock[hidden],.alertSlot[hidden]{display:none!important}
 .overlay.noPopups #alertPopup{display:none!important}
 .overlay.noPopups #topAlert{visibility:visible!important}
@@ -806,7 +807,35 @@ setInterval(updateWIS,30000);
   const el=(s)=>document.querySelector(s);
   const sections=[...document.querySelectorAll('.bottombar .section')];
   let last="";
+  const slots=new Map();
+  function updateMedia(slot,source,b){
+    const tooSmall=source.mode==="youtube"&&(b.w<200||b.h<200);
+    const signature=JSON.stringify([source.mode,source.url,tooSmall]);
+    if(slot.signature===signature)return;slot.signature=signature;
+    clearInterval(slot.refresh);slot.refresh=null;
+    slot.media.replaceChildren();
+    if(source.mode==="manual"||!source.url)return;
+    const message=document.createElement('div');message.className='feedStatus';message.hidden=true;
+    const error=txt=>{message.textContent=txt;message.hidden=false};
+    if(tooSmall){slot.media.append(message);error('Enlarge camera for YouTube');return}
+    let feed;
+    if(source.mode==="youtube"){
+      const id=ShatterLayout.youtubeId(source.url);if(!id)return;
+      feed=document.createElement('iframe');feed.title='YouTube camera feed';feed.allow='autoplay; encrypted-media; picture-in-picture';feed.referrerPolicy='strict-origin';feed.allowFullscreen=true;
+      feed.src='https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1&playsinline=1&rel=0';
+    }else if(source.mode==="image"){
+      feed=document.createElement('img');feed.alt='Camera snapshot';feed.referrerPolicy='no-referrer';
+      const reload=()=>{const u=new URL(source.url);u.searchParams.set('_shatter',Date.now());feed.src=u.href};
+      feed.onload=()=>{message.hidden=true};feed.onerror=()=>error('Camera unavailable • use OBS capture');
+      reload();slot.refresh=setInterval(reload,45000);
+    }else if(source.mode==="video"){
+      feed=document.createElement('video');feed.autoplay=true;feed.muted=true;feed.playsInline=true;feed.controls=true;feed.src=source.url;
+      feed.onplaying=()=>{message.hidden=true};feed.onerror=()=>error('Video unavailable • use OBS capture');
+    }
+    if(feed)slot.media.append(feed,message);
+  }
   function apply(s){
+    s=ShatterLayout.normalize(s);
     const hash=JSON.stringify(s);
     if(hash===last)return;
     last=hash;
@@ -822,13 +851,19 @@ setInterval(updateWIS,30000);
     const visible=sections.filter(e=>!e.hidden).length;
     el('.bottombar').style.gridTemplateColumns=visible===4?'1.25fr 1.05fr 1.2fr 1fr':`repeat(${Math.max(1,visible)}, minmax(0,1fr))`;
     const layer=document.getElementById('cameraLayer');
-    layer.replaceChildren();
-    ShatterLayout.boxes(s).forEach((b,i)=>{
-      const box=document.createElement('div');box.className='cameraWindow';
-      Object.assign(box.style,{left:b.x/1920*100+'%',top:b.y/1080*100+'%',width:b.w/1920*100+'%',height:b.h/1080*100+'%'});
-      const h=document.createElement('div');h.className='cameraHeader';
-      h.textContent=s.labels[i]||('CAMERA '+(i+1));h.hidden=!s.cameraLabels;
-      box.append(h);layer.append(box);
+    const boxes=ShatterLayout.boxes(s);
+    for(const [i,slot] of slots){if(i>=boxes.length){clearInterval(slot.refresh);slot.box.remove();slots.delete(i)}}
+    boxes.forEach((b,i)=>{
+      let slot=slots.get(i);
+      if(!slot){
+        const box=document.createElement('div');box.className='cameraWindow';
+        const media=document.createElement('div');media.className='cameraMedia';
+        const h=document.createElement('div');h.className='cameraHeader';
+        box.append(media,h);layer.append(box);slot={box,media,h,signature:null,refresh:null};slots.set(i,slot);
+      }
+      Object.assign(slot.box.style,{left:b.x/1920*100+'%',top:b.y/1080*100+'%',width:b.w/1920*100+'%',height:b.h/1080*100+'%'});
+      slot.h.textContent=s.labels[i]||('CAMERA '+(i+1));slot.h.hidden=!s.cameraLabels;
+      updateMedia(slot,s.sources[i],b);
     });
   }
   const room=new URLSearchParams(location.search).get('room')||'';

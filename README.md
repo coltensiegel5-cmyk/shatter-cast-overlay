@@ -5,7 +5,9 @@ A private-to-your-browser control session and read-only transparent OBS overlay.
 - Controller: `/control`
 - Copy the unique OBS link from the controller (do not use a bare `/overlay` URL).
 - Camera count 0–6, right/left/bottom positions, sizes, labels and layer toggles.
-- Add video sources yourself in OBS, under the overlay. Each camera's transform is shown in the controller.
+- Each camera has a provider and playback mode: OBS manual capture, WeatherWise and WeatherFront storm chasers, YouTube cameras, or Roadze cameras.
+- YouTube plays public embeddable video URLs in camera boxes (muted; box must be at least 200 × 200). Direct public image snapshots and browser-playable MP4/WebM links are also supported. No native provider catalog or undocumented APIs; choose OBS capture for provider pages without embeddable media. Each camera's capture transform is shown in the controller.
+- Use only media that you have permission to rebroadcast. Never enter private or signed URLs: source settings are readable by anyone with the unique OBS link.
 - Layout is saved in the controller's browser and cached by the OBS browser. Keep the controller open during streaming; it restores the server session if a Render free service restarts. Clearing browser data creates a new controller session/link.
 - Warnings use the existing NWS feed; SPC outlook and custom WIS are preserved.
 - The live alert feed is informational, not a sole means of receiving emergency warnings.
